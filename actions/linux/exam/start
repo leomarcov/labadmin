@@ -30,7 +30,7 @@ elif [ "$1" = "--readparams" ]; then
     # PARAM5: filter type
     read_param "$script_id" 5 "Network firewall [WHITELIST/blacklist/none]" "whitelist" "^(whitelist|blacklist|none)$"
     # PARAM6: filter list
-    [ "${p5,,}" != "none" ] && read_param "$script_id" 6 "$([ "$p5" = "whitelist" ] && echo "Firewall allowed" || echo "Firewall danyed") list (h for help)" "" "" "List of IPs, ranges or domains to add in the $p5 (separated by spaces) or local file with list (separated by spaces or breaklines)\nSAMPLES:\n  ${S_B}www.google.com${S_R}\t\tAdd Google domain to the list\n  ${S_B}www.a.com www.b.com${S_R}\tAdd two domains to the list\n  ${S_B}10.0.20.5${S_R}\t\tAdd specific ip to the list\n  ${S_B}10.0.20.5 10.0.2.6${S_R}\tAdd two ips to the list\n  ${S_B}10.0.20.0/24${S_R}\t\tAdd subnet to the list\n  ${S_B}<empty>${S_R}\t\t\tEmpty list"
+    [ "${p5,,}" != "none" ] && read_param "$script_id" 6 "$([ "$p5" = "whitelist" ] && echo "Firewall allowed" || echo "Firewall danyed") list (h for help)" "" "" "List of IPs, ranges or domains to add in the $p5 (separated by spaces)\nor local file with list (separated by spaces or breaklines)\nSAMPLES:\n  ${S_B}www.google.com${S_R}\t\tAdd Google domain to the list\n  ${S_B}www.a.com www.b.com${S_R}\tAdd two domains to the list\n  ${S_B}10.0.20.5${S_R}\t\tAdd specific ip to the list\n  ${S_B}10.0.20.5 10.0.2.6${S_R}\tAdd two ips to the list\n  ${S_B}10.0.20.0/24${S_R}\t\tAdd subnet to the list\n  ${S_B}<empty>${S_R}\t\t\tEmpty list"
     # PARAM7: mins autorecover
     read_param "$script_id" 7 "Minutes for autorecover (h for help)" "300" "^[0-9]+$" "Schedule autorestauration in next boot if have spend these minutes\n  Default: 300 (5 hours)\n  Disable: ${S_B}0${S_R}"
 	# PARAM8: autoscreenshots delay
