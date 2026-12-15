@@ -259,9 +259,7 @@ if [[ "${fw_type,,}" == @(whitelist|blacklist) ]]; then
 	    iptables -I OUTPUT -p udp --dport 53 -j ACCEPT
 	    iptables -I INPUT -p tcp -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
 
-		if [ -r "$fw_list" ]; then
-			fw_list=$(cat "$fw_list")
-		fi
+		[ -r "$fw_list" ] && fw_list=$(<"$fw_list")
 
 	    for i in $fw_list; do
 	    	i=$(echo "$i" | sed "s/^.*:\/\///" | cut -f 1 -d "/")		# Cut only domain from URL
