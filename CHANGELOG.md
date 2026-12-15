@@ -12,7 +12,7 @@
  * [**`ADDED`**] If only 1 lab file exists (and no `-l lab` or `default_lab` is defined) use this lab automatically
  * [**`REMOV`**] Deep Freeze actions
  * [**`FIXED`**] `CTRL+C` when reading params cancel only reading params and go back to main menu
-
+ * [**`ADDED`**] Action `linux/exam/start` can read firewall list from local file too
 
 ## [26.1010]
 * [**`FIXED`**] Tmux resize error eventually when some previous tmux instance still in memory
